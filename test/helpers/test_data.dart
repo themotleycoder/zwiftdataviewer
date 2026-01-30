@@ -113,7 +113,10 @@ Map<String, dynamic> makeActivityDetailMap({
     'start_date_local': '2025-01-15T09:00:00Z',
     'timezone': '(GMT+01:00) Europe/London',
     'utc_offset': 3600.0,
-    'athlete': {'id': 42},
+    'athlete': {
+      'id': 42,
+      'resource_state': 1,
+    },
     'segment_efforts': [],
   });
 
