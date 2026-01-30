@@ -217,7 +217,7 @@ class RouteAnalysisClimbsScreen extends ConsumerWidget {
         List<double>? gradientData;
 
         if (segmentStreams.altitude?.data != null) {
-          elevationData = segmentStreams.altitude!.data!
+          elevationData = segmentStreams.altitude!.data
               .map((e) => (e as num).toDouble())
               .toList();
 

@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_strava_api/flutter_strava_api.dart';
 import 'package:zwiftdataviewer/compatibility/streams_compat.dart';
 import 'package:zwiftdataviewer/di/providers/database_providers.dart';
 import 'package:zwiftdataviewer/di/providers/strava_client_provider.dart';

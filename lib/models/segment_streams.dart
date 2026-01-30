@@ -20,8 +20,8 @@ class SegmentStreams {
       return [];
     }
 
-    final altData = altitude!.data!;
-    final distData = distance!.data!;
+    final altData = altitude!.data;
+    final distData = distance!.data;
     final gradients = <double>[];
 
     for (int i = 0; i < altData.length; i++) {
