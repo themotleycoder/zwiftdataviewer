@@ -138,8 +138,8 @@ class WeeklyBarChart extends ConsumerWidget {
             decoration: BoxDecoration(
               color: dayData.getZoneColor(predominantZone),
               borderRadius: BorderRadius.circular(4),
-              border:
-                  Border.all(color: Colors.black.withValues(alpha: 0.1), width: 1),
+              border: Border.all(
+                  color: Colors.black.withValues(alpha: 0.1), width: 1),
             ),
           ),
           const SizedBox(height: 4),

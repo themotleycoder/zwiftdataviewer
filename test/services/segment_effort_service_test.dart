@@ -38,7 +38,8 @@ void main() {
             orderBy: any(named: 'orderBy'),
           )).thenAnswer((_) async => [
             makeSegmentEffortMap(id: 1, activityId: 100, segmentId: 200),
-            makeSegmentEffortMap(id: 2, activityId: 100, segmentId: 201, segmentName: 'Sprint'),
+            makeSegmentEffortMap(
+                id: 2, activityId: 100, segmentId: 201, segmentName: 'Sprint'),
           ]);
 
       final result = await service.getSegmentEffortsForActivity(100);

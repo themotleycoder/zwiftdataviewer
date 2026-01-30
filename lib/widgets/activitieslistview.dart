@@ -72,7 +72,10 @@ final combinedActivitiesProvider =
         }
 
         // Combine both sets of activities
-        final allActivities = <SummaryActivity>[...newActivities, ...dbActivities];
+        final allActivities = <SummaryActivity>[
+          ...newActivities,
+          ...dbActivities
+        ];
 
         // Remove duplicates (in case we're re-fetching some activities)
         final Map<String, SummaryActivity> uniqueActivities = {};

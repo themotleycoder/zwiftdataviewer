@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_strava_api/flutter_strava_api.dart';
+import 'package:zwiftdataviewer/providers/activity_select_provider.dart';
 
 // Notifier for the summary activity.
 //

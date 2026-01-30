@@ -126,7 +126,8 @@ class DisplayChart extends ConsumerWidget {
 
                   // Ensure we don't go out of bounds
                   if (originalDataIndex < combinedStreamsList.length) {
-                    var combinedStreams = combinedStreamsList[originalDataIndex];
+                    var combinedStreams =
+                        combinedStreamsList[originalDataIndex];
                     ref
                         .read(combinedStreamSelectNotifier.notifier)
                         .selectStream(combinedStreams);
@@ -153,7 +154,8 @@ class DisplayChart extends ConsumerWidget {
   }
 
   /// Converts StreamsDetailCollection to a list of CombinedStreams
-  List<CombinedStreams> _convertToCombinedStreams(StreamsDetailCollection streams) {
+  List<CombinedStreams> _convertToCombinedStreams(
+      StreamsDetailCollection streams) {
     if (streams.streams == null || streams.streams!.isEmpty) {
       return [];
     }
@@ -165,7 +167,9 @@ class DisplayChart extends ConsumerWidget {
 
     // Helper to safely get value at index
     double getValue(StreamData? stream, int index) {
-      if (stream == null || stream.data.isEmpty || index >= stream.data.length) {
+      if (stream == null ||
+          stream.data.isEmpty ||
+          index >= stream.data.length) {
         return 0.0;
       }
       final value = stream.data[index];

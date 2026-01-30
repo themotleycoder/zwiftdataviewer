@@ -8,12 +8,10 @@ class SegmentStreams {
   SegmentStreams({this.distance, this.altitude});
 
   SegmentStreams.fromJson(Map<String, dynamic> json) {
-    distance = json['distance'] != null
-        ? StreamData.fromJson(json['distance'])
-        : null;
-    altitude = json['altitude'] != null
-        ? StreamData.fromJson(json['altitude'])
-        : null;
+    distance =
+        json['distance'] != null ? StreamData.fromJson(json['distance']) : null;
+    altitude =
+        json['altitude'] != null ? StreamData.fromJson(json['altitude']) : null;
   }
 
   /// Calculate gradient data from elevation and distance

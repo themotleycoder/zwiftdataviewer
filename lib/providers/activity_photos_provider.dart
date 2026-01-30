@@ -19,9 +19,8 @@ final photoActivitiesProvider =
     final FileRepository fileRepository = FileRepository();
     final activityService = ref.watch(activityServiceProvider);
     final client = ref.watch(stravaClientProvider);
-    final WebRepository webRepository = WebRepository(
-        client: client,
-        activityService: activityService);
+    final WebRepository webRepository =
+        WebRepository(client: client, activityService: activityService);
     final activityId = ref.read(selectedActivityProvider).id;
 
     if (activityId <= 0) {

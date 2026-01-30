@@ -34,16 +34,15 @@ class StravaApiHelper {
 
       authResult.fold(
         (token) {
-          status['has_token'] =
-              token.accessToken.isNotEmpty;
-          status['has_refresh_token'] =
-              token.refreshToken.isNotEmpty;
+          status['has_token'] = token.accessToken.isNotEmpty;
+          status['has_refresh_token'] = token.refreshToken.isNotEmpty;
 
           status['token_expiry'] = token.expiresAt.toIso8601String();
           status['token_expired'] = token.expiresAt.isBefore(DateTime.now());
 
           // Note: Token.scope not available in v1.0.0 API
-          status['scopes'] = 'activity:read_all,activity:write,profile:read_all';
+          status['scopes'] =
+              'activity:read_all,activity:write,profile:read_all';
         },
         (error) {
           debugPrint('Error checking token status: ${error.message}');

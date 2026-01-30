@@ -866,7 +866,10 @@ class ActivityStreamModel {
 
       // Helper to extract data from list
       List<dynamic> extractData(String key) {
-        return streamsList.map((item) => item[key]).where((val) => val != null).toList();
+        return streamsList
+            .map((item) => item[key])
+            .where((val) => val != null)
+            .toList();
       }
 
       // Build StreamData objects for each type

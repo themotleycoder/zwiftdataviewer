@@ -78,8 +78,7 @@ class ActivitySearch extends SearchDelegate<SummaryActivity> {
     );
   }
 
-  Widget buildListItem(
-      BuildContext context, SummaryActivity summaryActivity) {
+  Widget buildListItem(BuildContext context, SummaryActivity summaryActivity) {
     return Container(
         padding: const EdgeInsets.fromLTRB(8.0, 0, 8.0, 0),
         child: Center(

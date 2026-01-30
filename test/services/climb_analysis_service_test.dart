@@ -132,8 +132,7 @@ void main() {
     });
 
     test('returns zero on error', () async {
-      when(() => mockDb.rawQuery(any()))
-          .thenThrow(Exception('database error'));
+      when(() => mockDb.rawQuery(any())).thenThrow(Exception('database error'));
 
       final result = await service.getAnalysisCount();
       expect(result, 0);

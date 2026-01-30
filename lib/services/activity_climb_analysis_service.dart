@@ -15,7 +15,8 @@ class ActivityClimbAnalysisService {
   static const String _baseUrl = 'https://www.strava.com/api/v3';
   final StravaClient _client;
 
-  ActivityClimbAnalysisService({required StravaClient client}) : _client = client;
+  ActivityClimbAnalysisService({required StravaClient client})
+      : _client = client;
 
   // Climb detection parameters
   static const double minGradient = 2.0; // Minimum sustained gradient (%)

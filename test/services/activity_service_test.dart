@@ -102,7 +102,8 @@ void main() {
             whereArgs: any(named: 'whereArgs'),
           )).thenAnswer((_) async => [
             makeActivityPhotoMap(activityId: 100, photoId: '500'),
-            makeActivityPhotoMap(id: 2, activityId: 100, photoId: '501', uniqueId: 'def-456'),
+            makeActivityPhotoMap(
+                id: 2, activityId: 100, photoId: '501', uniqueId: 'def-456'),
           ]);
 
       final result = await service.getActivityPhotos(100);
@@ -123,8 +124,10 @@ void main() {
 
   group('deleteActivities', () {
     test('returns deleted count', () async {
-      when(() => mockDb.transaction<void>(any())).thenAnswer((invocation) async {
-        final callback = invocation.positionalArguments[0] as Future<void> Function(Transaction);
+      when(() => mockDb.transaction<void>(any()))
+          .thenAnswer((invocation) async {
+        final callback = invocation.positionalArguments[0] as Future<void>
+            Function(Transaction);
         await callback(mockTxn);
       });
 

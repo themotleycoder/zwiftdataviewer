@@ -32,7 +32,8 @@ final segmentStreamsProvider = FutureProvider.autoDispose
       },
       (error) {
         if (kDebugMode) {
-          print('Error fetching segment streams for $segmentId: ${error.message}');
+          print(
+              'Error fetching segment streams for $segmentId: ${error.message}');
         }
         return SegmentStreams();
       },
