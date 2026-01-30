@@ -1,0 +1,142 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Visual Studio Code related
+.classpath
+.project
+.settings/
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# Secrets and credentials
+lib/secrets.dart
+android/key.properties
+android/local.properties
+ios/Flutter/Debug.xcconfig
+ios/Flutter/Release.xcconfig
+ios/Flutter/Profile.xcconfig
+.env
+.env.*
+!.env.example
+
+# Generated Dart files
+*.g.dart
+*.freezed.dart
+*.config.dart
+*.mocks.dart
+
+# Database files
+*.db
+*.sqlite
+*.db-shm
+*.db-wal
+*.sql
+!docs/**/*.sql
+
+# Web related
+lib/generated_plugin_registrant.dart
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/app/.cxx/
+
+# Keystore files
+/android/keystore/
+*.jks
+*.keystore
+
+# Build and utility scripts
+build_with_key_properties.sh
+fix_android_studio_permissions.sh
+fix_selection_details.dart
+fix_selection_details_improved.dart
+extract_token.sh
+
+# Test and temporary files at root
+/test_*.dart
+/test_*.sql
+/clear_*.sql
+/CODEBASE_ANALYSIS.md
+
+# AI configuration
+.specify/
+.claude/
+plan/
+
+# iOS/XCode related
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/ios/**/*sync/
+**/ios/**/.sconsign.dblite
+**/ios/**/.tags*
+**/ios/**/.vagrant/
+**/ios/**/DerivedData/
+**/ios/**/Icon?
+**/ios/**/Pods/
+**/ios/**/.symlinks/
+**/ios/**/profile
+**/ios/**/xcuserdata
+**/ios/.generated/
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/ios/Podfile.lock
+
+# iOS configuration files with secrets
+**/ios/**/*.xcconfig
+!**/ios/**/*.xcconfig.example
+!**/ios/**/Generated.xcconfig
+
+# Coverage
+coverage/
+
+# Exceptions to above rules and template files
+!**/ios/**/default.mode1v3
+!**/ios/**/default.mode2v3
+!**/ios/**/default.pbxuser
+!**/ios/**/default.perspectivev3
+!/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages

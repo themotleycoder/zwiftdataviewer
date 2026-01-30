@@ -1,0 +1,12 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
+#include "Generated.xcconfig"
+
+// Google Maps API Key for iOS
+// Replace with your actual key from Google Cloud Console
+// See docs/setup/CREDENTIALS_SETUP.md for instructions
+//
+// Setup Instructions:
+// 1. Copy this file to ios/Flutter/Release.xcconfig
+// 2. Replace YOUR_GOOGLE_MAPS_API_KEY with your actual API key
+// 3. Ensure the key is restricted to your iOS bundle ID
+GOOGLE_MAPS_API_KEY = YOUR_GOOGLE_MAPS_API_KEY

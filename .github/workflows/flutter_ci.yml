@@ -1,0 +1,204 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  analyze:
+    name: Analyze and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          submodules: recursive
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.0.0'
+          channel: 'stable'
+
+      - name: Verify no secrets.dart committed
+        run: |
+          if [ -f "lib/secrets.dart" ]; then
+            echo "❌ Error: lib/secrets.dart should not be committed to version control"
+            echo "This file contains sensitive API credentials"
+            exit 1
+          fi
+          echo "✅ No secrets.dart found (correct)"
+
+      - name: Verify template files exist
+        run: |
+          if [ ! -f "lib/secrets.dart.example" ]; then
+            echo "❌ Error: lib/secrets.dart.example template file is missing"
+            exit 1
+          fi
+          echo "✅ Template files present"
+
+      - name: Create dummy secrets.dart for build
+        run: |
+          cp lib/secrets.dart.example lib/secrets.dart
+          sed -i 's/YOUR_STRAVA_CLIENT_ID/test_client_id/g' lib/secrets.dart
+          sed -i 's/YOUR_STRAVA_CLIENT_SECRET/test_client_secret/g' lib/secrets.dart
+          sed -i 's/YOUR_GOOGLE_MAPS_API_KEY/test_maps_key/g' lib/secrets.dart
+          sed -i 's/YOUR_GEMINI_API_KEY/test_gemini_key/g' lib/secrets.dart
+          sed -i 's/https:\/\/your-project.supabase.co/https:\/\/test.supabase.co/g' lib/secrets.dart
+          sed -i 's/your_supabase_anon_key_here/test_anon_key/g' lib/secrets.dart
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze code
+        run: flutter analyze
+
+      - name: Check formatting
+        run: dart format --set-exit-if-changed .
+
+      - name: Run tests
+        run: flutter test
+
+  build-android:
+    name: Build Android
+    runs-on: ubuntu-latest
+    needs: analyze
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          submodules: recursive
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.0.0'
+          channel: 'stable'
+
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Create dummy configuration files
+        run: |
+          # Create secrets.dart
+          cp lib/secrets.dart.example lib/secrets.dart
+          sed -i 's/YOUR_STRAVA_CLIENT_ID/test_client_id/g' lib/secrets.dart
+          sed -i 's/YOUR_STRAVA_CLIENT_SECRET/test_client_secret/g' lib/secrets.dart
+
+          # Create local.properties with dummy values
+          echo "sdk.dir=/usr/local/lib/android/sdk" > android/local.properties
+          echo "flutter.sdk=$FLUTTER_ROOT" >> android/local.properties
+          echo "googleMapsApiKey=test_key" >> android/local.properties
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Android APK (debug)
+        run: flutter build apk --debug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7
+
+  build-ios:
+    name: Build iOS
+    runs-on: macos-latest
+    needs: analyze
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          submodules: recursive
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.0.0'
+          channel: 'stable'
+
+      - name: Create dummy configuration files
+        run: |
+          # Create secrets.dart
+          cp lib/secrets.dart.example lib/secrets.dart
+          sed -i '' 's/YOUR_STRAVA_CLIENT_ID/test_client_id/g' lib/secrets.dart
+          sed -i '' 's/YOUR_STRAVA_CLIENT_SECRET/test_client_secret/g' lib/secrets.dart
+
+          # Create iOS xcconfig files
+          cp ios/Flutter/Debug.xcconfig.example ios/Flutter/Debug.xcconfig
+          sed -i '' 's/YOUR_GOOGLE_MAPS_API_KEY/test_key/g' ios/Flutter/Debug.xcconfig
+
+          cp ios/Flutter/Release.xcconfig.example ios/Flutter/Release.xcconfig
+          sed -i '' 's/YOUR_GOOGLE_MAPS_API_KEY/test_key/g' ios/Flutter/Release.xcconfig
+
+          cp ios/Flutter/Profile.xcconfig.example ios/Flutter/Profile.xcconfig
+          sed -i '' 's/YOUR_GOOGLE_MAPS_API_KEY/test_key/g' ios/Flutter/Profile.xcconfig
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Install CocoaPods
+        run: |
+          cd ios
+          pod install
+          cd ..
+
+      - name: Build iOS (no code signing)
+        run: flutter build ios --debug --no-codesign
+
+  security-check:
+    name: Security Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Check for hardcoded secrets
+        run: |
+          echo "Checking for hardcoded secrets..."
+
+          # Check for common API key patterns (excluding template files)
+          if grep -r "AIza[0-9A-Za-z-_]\{35\}" --exclude="*.example" --exclude="*.md" --exclude-dir=".git" --exclude-dir="build" . ; then
+            echo "❌ Found potential Google API key in code"
+            exit 1
+          fi
+
+          # Check for Strava client secrets (40 char hex)
+          if grep -rE "[0-9a-f]{40}" --exclude="*.example" --exclude="*.md" --exclude-dir=".git" --exclude-dir="build" lib/ ; then
+            echo "⚠️  Found potential Strava secret - please verify it's not a real credential"
+          fi
+
+          echo "✅ No obvious hardcoded secrets found"
+
+      - name: Check for sensitive files
+        run: |
+          echo "Checking for files that shouldn't be committed..."
+
+          SENSITIVE_FILES=(
+            "lib/secrets.dart"
+            "android/key.properties"
+            "android/keystore/*.jks"
+            "ios/Flutter/Debug.xcconfig"
+            "ios/Flutter/Release.xcconfig"
+            "ios/Flutter/Profile.xcconfig"
+          )
+
+          for file in "${SENSITIVE_FILES[@]}"; do
+            if [ -f "$file" ] || ls $file 2>/dev/null; then
+              echo "❌ Error: Sensitive file found: $file"
+              exit 1
+            fi
+          done
+
+          echo "✅ No sensitive files found in repository"

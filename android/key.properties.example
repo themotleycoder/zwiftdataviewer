@@ -1,0 +1,18 @@
+# Android Release Signing Configuration Template
+#
+# SETUP INSTRUCTIONS:
+# 1. Copy this file to android/key.properties
+# 2. Generate a keystore (see docs/setup/CREDENTIALS_SETUP.md or android/README.md)
+# 3. Replace values below with your keystore information
+# 4. NEVER commit key.properties to version control
+#
+# For CI/CD, use environment variables instead (see android/app/build.gradle)
+#
+# To generate a keystore:
+# keytool -genkey -v -keystore android/keystore/release-keystore.jks \
+#   -alias release -keyalg RSA -keysize 2048 -validity 10000
+
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=release
+storeFile=../keystore/release-keystore.jks
