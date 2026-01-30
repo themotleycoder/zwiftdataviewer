@@ -48,6 +48,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   mocktail: ^1.0.4
+  flutter_launcher_icons: ^0.13.1
 
 # Override transitive dependencies with compatible versions
 dependency_overrides:
@@ -114,3 +115,9 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
+
+flutter_launcher_icons:
+  android: false  # Don't regenerate Android icons
+  ios: true  # Generate iOS icons
+  image_path: "assets/zwiftdatalogo-white.png"
+  remove_alpha_ios: true  # iOS icons cannot have transparency

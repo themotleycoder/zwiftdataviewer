@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:zwiftdataviewer/models/climbdata.dart';
 import 'package:zwiftdataviewer/providers/climb_calendar_provider.dart';
+import 'package:zwiftdataviewer/utils/theme.dart';
 
 /// Improved calendar widget for climbs with colored day circles
 class ImprovedClimbCalendarWidget extends ConsumerStatefulWidget {
@@ -18,6 +19,7 @@ class ImprovedClimbCalendarWidget extends ConsumerStatefulWidget {
 class _ImprovedClimbCalendarWidgetState
     extends ConsumerState<ImprovedClimbCalendarWidget> {
   late DateTime _focusedMonth;
+  bool _initialLoadComplete = false;
 
   @override
   void initState() {
@@ -25,22 +27,18 @@ class _ImprovedClimbCalendarWidgetState
     _focusedMonth = DateTime.now();
   }
 
-  /// Color mapping for different climbs
-  static const Map<String, Color> climbColors = {
-    'Alpe du Zwift': Color(0xFF1976D2), // Blue
-    'AdZ': Color(0xFF1976D2), // Blue
-    'Ventoux': Color(0xFF1565C0), // Dark Blue
-    'Ven-Top': Color(0xFF1565C0), // Dark Blue
-    'Radio Tower': Color(0xFF4CAF50), // Green
-    'Epic KOM': Color(0xFFEC407A), // Pink
-    'Innsbruck KOM': Color(0xFF4CAF50), // Green
-    'Box Hill': Color(0xFF1565C0), // Dark Blue
-    'Yorkshire KOM': Color(0xFF1565C0), // Dark Blue
-    'Fuego Flats': Color(0xFFFFA726), // Orange
-    'Volcano': Color(0xFFF44336), // Red
-    'Titans Grove': Color(0xFF26A69A), // Teal
-    'Jungle Circuit': Color(0xFF66BB6A), // Light Green
-  };
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    // Load today's climbs on initial load
+    if (!_initialLoadComplete && widget.climbData.isNotEmpty) {
+      _initialLoadComplete = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _onDaySelected(DateTime.now());
+      });
+    }
+  }
 
   /// Get the primary color for a day based on its climbs
   Color _getDayColor(DateTime day) {
@@ -51,17 +49,8 @@ class _ImprovedClimbCalendarWidgetState
       return Colors.grey.shade200;
     }
 
-    // Return the color of the first climb
-    final climbName = climbs.first.name ?? '';
-
-    // Try to match climb name
-    for (final entry in climbColors.entries) {
-      if (climbName.contains(entry.key)) {
-        return entry.value;
-      }
-    }
-
-    return Colors.grey.shade400;
+    // All days with climbs use zdvMidBlue
+    return zdvMidBlue;
   }
 
   /// Check if day is today
