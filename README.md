@@ -3,8 +3,9 @@
 A comprehensive Flutter application for analyzing and visualizing Zwift cycling activities through Strava integration.
 
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Flutter](https://img.shields.io/badge/Flutter-3.0%2B-blue.svg)](https://flutter.dev/)
+[![Flutter](https://img.shields.io/badge/Flutter-3.28%2B-blue.svg)](https://flutter.dev/)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-lightgrey.svg)](https://flutter.dev/)
+[![CI](https://github.com/themotleycoder/zwiftdataviewer/workflows/Flutter%20CI/badge.svg)](https://github.com/themotleycoder/zwiftdataviewer/actions)
 
 ## ✨ Features
 
@@ -41,11 +42,16 @@ A comprehensive Flutter application for analyzing and visualizing Zwift cycling 
 
 3. **Configure API credentials**
 
-   Edit `lib/secrets.dart` with your credentials:
-   - **Required**: Strava API credentials (get from https://www.strava.com/settings/api)
-   - **Optional**: Google Maps, Gemini AI
+   Copy the example file and add your credentials:
+   ```bash
+   cp lib/secrets.dart.example lib/secrets.dart
+   # Edit lib/secrets.dart with your API keys
+   ```
 
-   See [docs/setup/CREDENTIALS_SETUP.md](docs/setup/CREDENTIALS_SETUP.md) for detailed instructions.
+   - **Required**: Strava API credentials (get from https://www.strava.com/settings/api)
+   - **Optional**: Google Maps API key, Google Gemini AI key
+
+   See [lib/secrets.dart.example](lib/secrets.dart.example) for the configuration template.
 
 4. **Run the app**
    ```bash
@@ -57,10 +63,10 @@ For complete setup instructions, see [SETUP.md](SETUP.md).
 ## 📚 Documentation
 
 - **[Setup Guide](SETUP.md)** - Complete installation and configuration instructions
-- **[Credentials Setup](docs/setup/CREDENTIALS_SETUP.md)** - Step-by-step API key configuration
-- **[Architecture Overview](docs/architecture.md)** - System design and patterns
+- **[Project Architecture](CLAUDE.md)** - System design, patterns, and development guidelines
 - **[Contributing Guide](CONTRIBUTING.md)** - How to contribute to the project
 - **[Security Policy](SECURITY.md)** - Security best practices and reporting
+- **[CI/CD Improvements](docs/CI_CD_IMPROVEMENTS.md)** - Continuous integration and deployment setup
 
 ## 🏗️ Architecture
 
@@ -74,7 +80,7 @@ For complete setup instructions, see [SETUP.md](SETUP.md).
 - [lib/providers/activities_provider.dart](lib/providers/activities_provider.dart) - State management
 - [lib/services/route_recommendation_service.dart](lib/services/route_recommendation_service.dart) - AI route recommendations
 
-For detailed architecture documentation, see [docs/architecture.md](docs/architecture.md).
+For detailed architecture documentation, see [CLAUDE.md](CLAUDE.md).
 
 ## 🔧 Configuration
 
@@ -82,8 +88,8 @@ For detailed architecture documentation, see [docs/architecture.md](docs/archite
 - **Strava API** - Core functionality for activity sync
 
 ### Optional Features
-- **Google Maps** - Route visualization
-- **Gemini AI** - Intelligent route recommendations (see [AI guide](docs/features/ai-integration.md))
+- **Google Maps** - Route visualization on maps
+- **Google Gemini AI** - Intelligent route recommendations powered by AI
 
 ## 🏗️ Building
 

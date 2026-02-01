@@ -1,0 +1,86 @@
+# Labels based on changed files
+
+# Flutter/Dart code
+'flutter':
+  - changed-files:
+    - any-glob-to-any-file: ['lib/**/*.dart', 'pubspec.yaml', 'pubspec.lock']
+
+# UI/Widgets
+'ui':
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'lib/screens/**/*.dart'
+      - 'lib/widgets/**/*.dart'
+      - 'lib/components/**/*.dart'
+
+# State management
+'state-management':
+  - changed-files:
+    - any-glob-to-any-file: ['lib/providers/**/*.dart']
+
+# Database/Storage
+'database':
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'lib/utils/database/**/*.dart'
+      - 'lib/utils/storage/**/*.dart'
+      - 'lib/utils/repository/**/*.dart'
+
+# API integration
+'api':
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'lib/services/**/*.dart'
+      - 'stravaapi/**/*'
+
+# Android
+'android':
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'android/**/*'
+      - 'android/app/build.gradle'
+
+# iOS
+'ios':
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'ios/**/*'
+      - 'ios/Podfile'
+
+# Tests
+'tests':
+  - changed-files:
+    - any-glob-to-any-file: ['test/**/*.dart']
+
+# Documentation
+'documentation':
+  - changed-files:
+    - any-glob-to-any-file:
+      - '**/*.md'
+      - 'docs/**/*'
+
+# CI/CD
+'ci':
+  - changed-files:
+    - any-glob-to-any-file:
+      - '.github/workflows/**/*.yml'
+      - '.github/workflows/**/*.yaml'
+
+# Configuration
+'config':
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'lib/secrets.dart.example'
+      - 'android/key.properties.example'
+      - '**/*.xcconfig.example'
+      - 'analysis_options.yaml'
+
+# Dependencies
+'dependencies':
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'android/app/build.gradle'
+      - 'ios/Podfile'
+      - 'ios/Podfile.lock'
