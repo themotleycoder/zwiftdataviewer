@@ -161,7 +161,7 @@ jobs:
           sed -i '' 's/YOUR_GOOGLE_MAPS_API_KEY/test_key/g' ios/Flutter/Profile.xcconfig
 
       - name: Cache CocoaPods
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ios/Pods
           key: ${{ runner.os }}-pods-${{ hashFiles('ios/Podfile.lock') }}
